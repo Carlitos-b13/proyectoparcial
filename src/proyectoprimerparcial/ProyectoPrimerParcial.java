@@ -1,116 +1,62 @@
-package proyectoprimerparcial;
+import processing.core.PApplet;
 
-import javax.swing.*;
-import java.awt.*;
+public class ProyectoPrimerParcial extends PApplet {
 
-public class ProyectoPrimerParcial extends JPanel {
+    Caja cielo, pasto, camino;
+    Caja cuerpoAbajo, cuerpoArriba, ventana1, ventana2;
+    Circulo sol, rueda1, rueda2, centro1, centro2;
 
-    // -------- CLASE CAJA --------
-    class Caja {
-        private int x, y, w, h;
-        private Color color;
-
-        public Caja(int x, int y, int w, int h, Color color) {
-            this.x = x;
-            this.y = y;
-            this.w = w;
-            this.h = h;
-            this.color = color;
-        }
-
-        protected int getX() {
-            return x;
-        }
-
-        protected int getY() {
-            return y;
-        }
-
-        protected int getW() {
-            return w;
-        }
-
-        protected int getH() {
-            return h;
-        }
-
-        protected Color getColor() {
-            return color;
-        }
-
-        public void dibujar(Graphics g) {
-            g.setColor(color);
-            g.fillRect(x, y, w, h);
-        }
+    public void settings() {
+        size(800, 500);
     }
 
-    // -------- CLASE CIRCULO 
-    class Circulo extends Caja {
+    public void setup() {
+        
+        cielo = new Caja(0, 0, 800, 300, color(135, 206, 235));
+        pasto = new Caja(0, 300, 800, 100, color(60, 180, 75));
+        camino = new Caja(0, 400, 800, 100, color(90, 90, 90));
 
-        public Circulo(int x, int y, int r, Color color) {
-            super(x, y, r, r, color);
-        }
+        
+        sol = new Circulo(650, 80, 80, color(255, 255, 0));
 
-        @Override
-        public void dibujar(Graphics g) {
-            g.setColor(getColor());
-            g.fillOval(getX(), getY(), getW(), getH());
-        }
+        
+        cuerpoAbajo = new Caja(200, 320, 300, 60, color(255, 0, 0));
+        cuerpoArriba = new Caja(270, 270, 160, 50, color(255, 0, 0));
+
+       
+        ventana1 = new Caja(290, 280, 50, 30, color(180, 220, 255));
+        ventana2 = new Caja(350, 280, 50, 30, color(180, 220, 255));
+
+        
+        rueda1 = new Circulo(270, 380, 50, color(0));
+        rueda2 = new Circulo(430, 380, 50, color(0));
+
+        
+        centro1 = new Circulo(270, 380, 18, color(200));
+        centro2 = new Circulo(430, 380, 18, color(200));
     }
 
-    public ProyectoPrimerParcial() {
-        setBackground(Color.WHITE);
-    }
+    public void draw() {
+        background(255);
 
-    @Override
-    protected void paintComponent(Graphics g) {
-        super.paintComponent(g);
+        cielo.dibujar(this);
+        pasto.dibujar(this);
+        camino.dibujar(this);
 
-        // -------- PAISAJE --------
-        Caja cielo = new Caja(0, 0, 800, 300, new Color(135, 206, 235));
-        Caja pasto = new Caja(0, 300, 800, 150, new Color(60, 180, 75));
-        Caja camino = new Caja(0, 350, 800, 100, new Color(90, 90, 90));
+        sol.dibujar(this);
 
-        cielo.dibujar(g);
-        pasto.dibujar(g);
-        camino.dibujar(g);
+        cuerpoAbajo.dibujar(this);
+        cuerpoArriba.dibujar(this);
+        ventana1.dibujar(this);
+        ventana2.dibujar(this);
 
-        // -------- SOL --------
-        Circulo sol = new Circulo(600, 40, 80, Color.YELLOW);
-        sol.dibujar(g);
-
-        // -------- CARRO --------
-        Caja cuerpoAbajo = new Caja(200, 290, 250, 60, Color.RED);
-        Caja cuerpoArriba = new Caja(260, 240, 130, 50, Color.RED);
-
-        Caja ventana1 = new Caja(280, 250, 40, 30, new Color(180, 220, 255));
-        Caja ventana2 = new Caja(330, 250, 40, 30, new Color(180, 220, 255));
-
-        cuerpoAbajo.dibujar(g);
-        cuerpoArriba.dibujar(g);
-        ventana1.dibujar(g);
-        ventana2.dibujar(g);
-
-        // -------- RUEDAS --------
-        Circulo rueda1 = new Circulo(230, 330, 40, Color.BLACK);
-        Circulo rueda2 = new Circulo(380, 330, 40, Color.BLACK);
-
-        Circulo centro1 = new Circulo(242, 342, 16, Color.LIGHT_GRAY);
-        Circulo centro2 = new Circulo(392, 342, 16, Color.LIGHT_GRAY);
-
-        rueda1.dibujar(g);
-        rueda2.dibujar(g);
-        centro1.dibujar(g);
-        centro2.dibujar(g);
+        rueda1.dibujar(this);
+        rueda2.dibujar(this);
+        centro1.dibujar(this);
+        centro2.dibujar(this);
     }
 
     public static void main(String[] args) {
-        JFrame ventana = new JFrame("Proyecto Primer Parcial");
-        ventana.setSize(800, 500);
-        ventana.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        ventana.setResizable(false);
-        ventana.add(new ProyectoPrimerParcial());
-        ventana.setVisible(true);
+        PApplet.main("ProyectoPrimerParcial");
     }
 }
-
